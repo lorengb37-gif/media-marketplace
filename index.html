@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planner Strategic Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background:#F8FAFC; color:#0f172a; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  /* Hide scrollbar on filter rows */
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  /* Smooth transitions for filter chips */
+  .chip-active { background:#0f172a; color:#fff; box-shadow:0 1px 2px rgba(15,23,42,0.06); }
+  .chip-active .chip-count { background:rgba(255,255,255,0.15); color:#fff; }
+  /* Pulse for live dot */
+  @keyframes pulseDot { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="hidden lg:flex flex-col w-64 h-screen sticky top-0 border-r border-slate-200/70 bg-white/60 backdrop-blur-sm">
+    <!-- Brand -->
+    <div class="px-5 pt-6 pb-5 border-b border-slate-100">
+      <div class="flex items-center gap-2.5">
+        <div class="relative w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center">
+          <div class="absolute inset-1 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 opacity-90"></div>
+          <i data-lucide="bar-chart-3" class="text-white relative z-10" style="width:16px;height:16px;stroke-width:2.4"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="text-[15px] font-extrabold tracking-tight text-slate-900">Planner Hub</p>
+          <p class="text-[10px] font-medium text-slate-500 tracking-wide">Strategic Workspace</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 px-3 py-5 space-y-6 overflow-y-auto" id="sidebar-nav">
+      <div>
+        <p class="px-3 mb-2 text-[10px] uppercase tracking-[0.12em] font-bold text-slate-400">Workspace</p>
+        <div class="space-y-0.5">
+          <button class="sidebar-item active group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-slate-900 text-white shadow-sm">
+            <i data-lucide="layout-grid" style="width:17px;height:17px;stroke-width:2.2"></i>
+            <span class="flex-1 text-left">Ofertas</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white/15 text-white">4</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="inbox" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Bandeja Activa</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">12</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="bookmark-check" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Guardadas</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="bar-chart-3" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Analytics</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[10px] uppercase tracking-[0.12em] font-bold text-slate-400">Por Medio</p>
+        <div class="space-y-0.5">
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="radio" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Radio</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">1</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="tv" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Televisión</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">1</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="image" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">OOH</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">1</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="newspaper" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Prensa</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-700">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <p class="px-3 mb-2 text-[10px] uppercase tracking-[0.12em] font-bold text-slate-400">Cuenta</p>
+        <div class="space-y-0.5">
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="settings" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Ajustes</span>
+          </button>
+          <button class="sidebar-item group relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+            <i data-lucide="help-circle" style="width:17px;height:17px;stroke-width:1.8" class="text-slate-500"></i>
+            <span class="flex-1 text-left">Soporte</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Bottom card -->
+    <div class="p-3">
+      <div class="rounded-2xl bg-slate-900 text-white p-4 relative overflow-hidden">
+        <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-indigo-500/20 blur-2xl"></div>
+        <i data-lucide="sparkles" class="text-indigo-300 mb-2" style="width:14px;height:14px;stroke-width:2.2"></i>
+        <p class="text-[12px] font-bold leading-tight mb-1">AI Insights Pro</p>
+        <p class="text-[10.5px] text-slate-400 leading-relaxed mb-3">Activa recomendaciones predictivas por industria y temporada.</p>
+        <button class="w-full bg-white text-slate-900 text-[11px] font-semibold py-1.5 rounded-lg hover:bg-slate-100 transition-colors">Activar</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="flex-1 min-w-0">
+    <!-- Top Bar -->
+    <div class="sticky top-0 z-20 bg-[#F8FAFC]/80 backdrop-blur-md border-b border-slate-200/60">
+      <div class="px-6 lg:px-10 py-4 flex items-center gap-4">
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" style="width:15px;height:15px;stroke-width:2"></i>
+          <input type="text" placeholder="Buscar ofertas, medios, audiencias…" class="w-full bg-white pl-10 pr-4 py-2.5 rounded-xl text-sm text-slate-700 placeholder:text-slate-400 ring-1 ring-slate-200 focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition-all" />
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="hidden md:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white ring-1 ring-slate-200 hover:ring-slate-300 text-sm font-medium text-slate-700 transition-all">
+            <i data-lucide="filter" style="width:14px;height:14px;stroke-width:2"></i>
+            <span>Avanzado</span>
+          </button>
+          <button class="w-10 h-10 rounded-xl bg-white ring-1 ring-slate-200 hover:ring-slate-300 flex items-center justify-center text-slate-600 transition-all relative">
+            <i data-lucide="bell" style="width:15px;height:15px;stroke-width:2"></i>
+            <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          </button>
+          <div class="w-px h-6 bg-slate-200 mx-1"></div>
+          <div class="flex items-center gap-2 pr-1">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-white">MR</div>
+            <div class="hidden md:block leading-tight">
+              <p class="text-[12px] font-semibold text-slate-900">María Rosario</p>
+              <p class="text-[10px] text-slate-500">Senior Planner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="px-6 lg:px-10 pt-8 pb-6">
+      <div class="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-5 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-indigo-600 bg-indigo-50 px-2 py-1 rounded-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 pulse-dot"></span>
+              Live Inventory
+            </span>
+            <span class="text-[11px] text-slate-500 font-medium">Actualizado hace 4 min</span>
+          </div>
+          <h1 class="text-3xl lg:text-[34px] font-extrabold tracking-tight text-slate-900 leading-tight">Inventario de Ofertas Activas</h1>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-xl">Analiza propuestas multimedia, recibe sugerencias inteligentes por industria y presenta directamente a tus clientes.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white ring-1 ring-slate-200 hover:ring-slate-300 text-sm font-semibold text-slate-700 transition-all">
+            <i data-lucide="calendar" style="width:14px;height:14px;stroke-width:2"></i>
+            <span>Mayo 2026</span>
+            <i data-lucide="chevron-down" class="text-slate-400" style="width:13px;height:13px;stroke-width:2"></i>
+          </button>
+          <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-all shadow-sm">
+            <i data-lucide="plus" style="width:14px;height:14px;stroke-width:2.4"></i>
+            <span>Nueva Oferta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat Bento Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200/80 p-4 flex items-start justify-between hover:ring-slate-300 transition-all">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Ofertas activas</p>
+            <p class="text-2xl font-extrabold tracking-tight tabular-nums mt-1 text-slate-900">24</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-medium">+6 esta semana</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-50 ring-1 ring-slate-100 flex items-center justify-center">
+            <i data-lucide="layout-grid" class="text-slate-700" style="width:15px;height:15px;stroke-width:2"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200/80 p-4 flex items-start justify-between hover:ring-slate-300 transition-all">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Inversión total</p>
+            <p class="text-2xl font-extrabold tracking-tight tabular-nums mt-1 text-emerald-700">RD$3.4M</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-medium">Pipeline mensual</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-50 ring-1 ring-slate-100 flex items-center justify-center">
+            <i data-lucide="dollar-sign" class="text-slate-700" style="width:15px;height:15px;stroke-width:2"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200/80 p-4 flex items-start justify-between hover:ring-slate-300 transition-all">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Pitches enviados</p>
+            <p class="text-2xl font-extrabold tracking-tight tabular-nums mt-1 text-indigo-700">18</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-medium">7 pendientes respuesta</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-50 ring-1 ring-slate-100 flex items-center justify-center">
+            <i data-lucide="send" class="text-slate-700" style="width:15px;height:15px;stroke-width:2"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200/80 p-4 flex items-start justify-between hover:ring-slate-300 transition-all">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Match rate IA</p>
+            <p class="text-2xl font-extrabold tracking-tight tabular-nums mt-1 text-amber-700">87%</p>
+            <p class="text-[11px] text-slate-500 mt-1 font-medium">Precisión semanal</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-50 ring-1 ring-slate-100 flex items-center justify-center">
+            <i data-lucide="zap" class="text-slate-700" style="width:15px;height:15px;stroke-width:2"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] uppercase tracking-[0.12em] font-bold text-slate-500 mr-1">Medio</span>
+          <div id="medium-filters" class="flex items-center gap-2 overflow-x-auto pb-1 -mb-1 no-scrollbar"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] uppercase tracking-[0.12em] font-bold text-slate-500 mr-1">Objetivo</span>
+          <div id="objective-filters" class="flex items-center gap-2 overflow-x-auto pb-1 -mb-1 no-scrollbar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offers Grid -->
+    <div class="px-6 lg:px-10 pb-12">
+      <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5"></div>
+      <div id="empty-state" class="hidden bg-white rounded-3xl ring-1 ring-slate-200/80 p-12 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="filter" class="text-slate-500" style="width:18px;height:18px;stroke-width:1.8"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 mb-1">Sin resultados</h3>
+        <p class="text-sm text-slate-500 mb-4">Ajusta los filtros para ver ofertas disponibles.</p>
+        <button id="clear-filters" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors">Limpiar filtros</button>
+      </div>
+    </div>
+
+    <footer class="px-6 lg:px-10 py-6 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-500">
+      <span>© 2026 Planner Strategic Hub · Build 1.4.2</span>
+      <span class="font-mono tracking-tight">workspace://media-planning/active</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+// ============ DATA ============
+const offers = [
+  {
+    id: 1, medium: 'RADIO', station: '100.1 FM',
+    title: 'Patrocinio Bloque Musical — Especial Día de las Madres',
+    summary: '6 cuñas diarias + presentación + despedida del "Bloque Musical" de lunes a viernes (3 bloques). 30 minutos de música sin pausa con mensajes alegóricos al Día de las Madres.',
+    metrics: [{label:'Cuñas / día', value:'6'}, {label:'Bloques L–V', value:'3'}, {label:'Duración', value:'30 min'}],
+    investment: { base:'RD$175,000', addon:'RD$20,000', addonLabel:'Talento' },
+    objectives: ['Frecuencia', 'Temporada'],
+    aiRecommendation: 'Ideal para marcas de Retail, Consumo Masivo y Belleza con audiencia femenina 25–54. Alto recall por contexto emocional del Día de las Madres.',
+    aiTags: ['Retail', 'Consumo Masivo', 'Belleza'],
+    audience: 'Mujeres 25–54, NSE B/C+',
+    window: '01–12 Mayo',
+    accent: 'rose'
+  },
+  {
+    id: 2, medium: 'TV', station: 'Teleantillas Canal 2',
+    title: 'Menciones en "Hoy Mismo" — Bloque Matinal',
+    summary: 'Patrocinio del segmento de actualidad matinal: 4 menciones en vivo + product placement + 2 cuñas de 30s por emisión. De lunes a viernes en horario de 7:00 a 9:00 AM.',
+    metrics: [{label:'Menciones', value:'4 / día'}, {label:'Cuñas', value:'2 × 30s'}, {label:'Audiencia', value:'142K'}],
+    investment: { base:'RD$420,000', addon:'RD$35,000', addonLabel:'Producción spot' },
+    objectives: ['Alcance', 'Conversión'],
+    aiRecommendation: 'Recomendado para marcas Automotrices, Bancos y Telecom buscando construir credibilidad en audiencia adulta tomadora de decisiones.',
+    aiTags: ['Automotriz', 'Banca', 'Telecom'],
+    audience: 'Adultos 35–65, NSE A/B',
+    window: 'Mensual recurrente',
+    accent: 'indigo'
+  },
+  {
+    id: 3, medium: 'OOH', station: 'Vallas Premium DN',
+    title: 'Circuito Premium — 8 Vallas LED Estratégicas',
+    summary: 'Rotación digital cada 8 segundos en 8 vallas LED de alto tráfico vehicular. Cobertura sobre los principales corredores comerciales del Distrito Nacional con reportes de impactos diarios.',
+    metrics: [{label:'Vallas', value:'8 LED'}, {label:'Rotación', value:'8 seg'}, {label:'Impactos', value:'1.2M/sem'}],
+    investment: { base:'RD$285,000', addon:'RD$15,000', addonLabel:'Diseño creativo' },
+    objectives: ['Alcance', 'Frecuencia'],
+    aiRecommendation: 'Óptimo para lanzamientos de productos masivos, bienes raíces y eventos. Refuerza recordación de marca con alto OTS en audiencia urbana.',
+    aiTags: ['Bienes Raíces', 'Lanzamientos', 'Eventos'],
+    audience: 'Urbano DN, todas edades',
+    window: 'Quincenal',
+    accent: 'emerald'
+  },
+  {
+    id: 4, medium: 'PRENSA', station: 'Diario Libre',
+    title: 'Página Completa Sección Economía — Edición Dominical',
+    summary: 'Página completa a color en sección Economía del domingo + republicación en home digital por 48h + post patrocinado en redes oficiales del medio.',
+    metrics: [{label:'Tiraje', value:'85K'}, {label:'Digital', value:'48h'}, {label:'Reach RRSS', value:'320K'}],
+    investment: { base:'RD$210,000', addon:'RD$0', addonLabel:'Sin extras' },
+    objectives: ['Alcance', 'Conversión'],
+    aiRecommendation: 'Pertinente para Banca, Seguros y Sectores B2B. Audiencia ejecutiva con alta intención de compra en productos financieros y de inversión.',
+    aiTags: ['Banca', 'Seguros', 'B2B'],
+    audience: 'Ejecutivos 30–60, NSE A/B',
+    window: 'Domingos',
+    accent: 'amber'
+  }
+];
+
+// ============ HELPERS ============
+const mediumIcons = { RADIO:'radio', TV:'tv', OOH:'image', PRENSA:'newspaper' };
+const mediumStyles = {
+  RADIO: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-200',
+  TV: 'bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200',
+  OOH: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200',
+  PRENSA: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200'
+};
+const accentBar = {
+  rose: 'from-rose-400 to-rose-300',
+  indigo: 'from-indigo-500 to-indigo-400',
+  emerald: 'from-emerald-500 to-emerald-400',
+  amber: 'from-amber-500 to-amber-400'
+};
+
+function buildMailto(offer) {
+  const subject = `Propuesta ${offer.medium} — ${offer.station}: ${offer.title}`;
+  const lines = [
+    'Estimado/a [NOMBRE DEL CLIENTE],',
+    '',
+    'Espero te encuentres muy bien. Quería compartir contigo una oportunidad de medios que considero estratégica para [NOMBRE DE LA MARCA] en este momento:',
+    '',
+    `▸ MEDIO: ${offer.medium} — ${offer.station}`,
+    `▸ PROPUESTA: ${offer.title}`,
+    '',
+    'RESUMEN EJECUTIVO',
+    offer.summary,
+    '',
+    'POR QUÉ TE LA RECOMIENDO',
+    offer.aiRecommendation,
+    '',
+    'INVERSIÓN',
+    `• Valor negociado: ${offer.investment.base} + ITBIS`,
+    offer.investment.addon !== 'RD$0' ? `• ${offer.investment.addonLabel}: ${offer.investment.addon} + ITBIS` : '',
+    '',
+    `VENTANA SUGERIDA: ${offer.window}`,
+    `AUDIENCIA OBJETIVO: ${offer.audience}`,
+    '',
+    'Quedo atento/a para agendar una llamada de 15 minutos y revisarla contigo en detalle.',
+    '',
+    'Saludos cordiales,',
+    '[TU NOMBRE]'
+  ].filter(Boolean);
+  const body = lines.join('\n');
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function offerCardHTML(offer) {
+  const icon = mediumIcons[offer.medium];
+  const metricsHTML = offer.metrics.map(m => `
+    <div class="bg-slate-50 rounded-xl px-3 py-2.5 ring-1 ring-slate-100">
+      <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">${m.label}</p>
+      <p class="text-sm font-bold text-slate-900 mt-0.5 tabular-nums">${m.value}</p>
+    </div>
+  `).join('');
+  const tagsHTML = offer.aiTags.map(t => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white text-indigo-700 ring-1 ring-indigo-200">${t}</span>`).join('');
+  const addonHTML = offer.investment.addon !== 'RD$0' ? `<span class="text-[11px] text-slate-500 font-medium">+ ${offer.investment.addon} <span class="text-slate-400">(${offer.investment.addonLabel})</span></span>` : '';
+
+  return `
+  <article class="group relative bg-white rounded-3xl ring-1 ring-slate-200/80 hover:ring-slate-300 hover:shadow-[0_8px_30px_-10px_rgba(15,23,42,0.12)] transition-all duration-300 overflow-hidden flex flex-col">
+    <div class="h-1 bg-gradient-to-r ${accentBar[offer.accent]}"></div>
+    <div class="p-6 flex-1 flex flex-col">
+      <header class="flex items-start justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center ring-1 ring-slate-200">
+            <i data-lucide="${icon}" class="text-slate-700" style="width:16px;height:16px;stroke-width:2"></i>
+          </div>
+          <div>
+            <span class="inline-flex items-center text-[10px] font-bold tracking-[0.08em] px-2 py-0.5 rounded-md ${mediumStyles[offer.medium]}">${offer.medium}</span>
+            <p class="text-[11px] text-slate-500 mt-0.5 font-medium tracking-tight">${offer.station}</p>
+          </div>
+        </div>
+        <button class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors" aria-label="Guardar">
+          <i data-lucide="bookmark-check" style="width:15px;height:15px;stroke-width:1.8"></i>
+        </button>
+      </header>
+
+      <h3 class="text-[15px] font-bold text-slate-900 leading-snug tracking-tight mb-2">${offer.title}</h3>
+      <p class="text-[13px] text-slate-600 leading-relaxed mb-5">${offer.summary}</p>
+
+      <div class="grid grid-cols-3 gap-2 mb-5">${metricsHTML}</div>
+
+      <div class="relative bg-gradient-to-br from-indigo-50/80 via-indigo-50/40 to-violet-50/60 rounded-2xl p-4 ring-1 ring-indigo-100/80 mb-5">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center shadow-sm shadow-indigo-600/30">
+            <i data-lucide="sparkles" class="text-white" style="width:12px;height:12px;stroke-width:2.5"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.08em] text-indigo-700">AI Smart Recommendation</span>
+        </div>
+        <p class="text-[12.5px] text-slate-700 leading-relaxed mb-3">${offer.aiRecommendation}</p>
+        <div class="flex flex-wrap gap-1.5">${tagsHTML}</div>
+      </div>
+
+      <div class="flex items-center gap-4 text-[11px] text-slate-500 mb-5">
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="users" style="width:12px;height:12px;stroke-width:1.8"></i>
+          <span>${offer.audience}</span>
+        </div>
+        <div class="w-px h-3 bg-slate-200"></div>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="clock" style="width:12px;height:12px;stroke-width:1.8"></i>
+          <span>${offer.window}</span>
+        </div>
+      </div>
+
+      <div class="border-t border-dashed border-slate-200 pt-4 mb-4">
+        <div class="flex items-baseline justify-between mb-1">
+          <span class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-500">Inversión Mensual</span>
+          <span class="text-[10px] text-slate-400 font-medium">+ ITBIS</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-extrabold text-slate-900 tracking-tight tabular-nums">${offer.investment.base}</span>
+          ${addonHTML}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 mt-auto">
+        <a href="${buildMailto(offer)}" class="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold px-4 py-3 rounded-xl transition-all shadow-sm shadow-indigo-600/20 hover:shadow-md hover:shadow-indigo-600/30 hover:-translate-y-px">
+          <i data-lucide="send" style="width:14px;height:14px;stroke-width:2.2"></i>
+          <span>Presentar a Cliente</span>
+        </a>
+        <button class="px-3.5 py-3 rounded-xl bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300 transition-all" aria-label="Ver detalle">
+          <i data-lucide="arrow-up-right" style="width:15px;height:15px;stroke-width:2"></i>
+        </button>
+      </div>
+    </div>
+  </article>`;
+}
+
+// ============ FILTER STATE ============
+let mediumFilter = 'Todos';
+let objectiveFilter = 'Todos';
+
+const mediumOptions = [
+  { key:'Todos', label:'Todos los medios', icon:null },
+  { key:'RADIO', label:'RADIO', icon:null },
+  { key:'TV', label:'TV', icon:null },
+  { key:'OOH', label:'OOH', icon:null },
+  { key:'PRENSA', label:'PRENSA', icon:null }
+];
+
+const objectiveOptions = [
+  { key:'Todos', label:'Todos', icon:null },
+  { key:'Alcance', label:'Alcance', icon:'trending-up' },
+  { key:'Frecuencia', label:'Frecuencia', icon:'repeat' },
+  { key:'Conversión', label:'Conversión', icon:'target' },
+  { key:'Temporada', label:'Temporada', icon:'calendar' }
+];
+
+function getMediumCount(key) {
+  if (key === 'Todos') return offers.length;
+  return offers.filter(o => o.medium === key).length;
+}
+
+function chipHTML(opt, active, type) {
+  const iconHTML = opt.icon ? `<i data-lucide="${opt.icon}" style="width:14px;height:14px;stroke-width:2"></i>` : '';
+  const countHTML = type === 'medium' ? `<span class="chip-count text-[10px] font-semibold px-1.5 rounded-md ${active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'}">${getMediumCount(opt.key)}</span>` : '';
+  const baseClasses = active
+    ? 'chip-active inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ring-1 ring-slate-900'
+    : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap bg-white text-slate-700 ring-1 ring-slate-200 hover:ring-slate-300 hover:bg-slate-50';
+  return `<button data-type="${type}" data-key="${opt.key}" class="${baseClasses}">${iconHTML}<span>${opt.label}</span>${countHTML}</button>`;
+}
+
+function renderFilters() {
+  const mediumEl = document.getElementById('medium-filters');
+  const objectiveEl = document.getElementById('objective-filters');
+  mediumEl.innerHTML = mediumOptions.map(o => chipHTML(o, mediumFilter === o.key, 'medium')).join('');
+  objectiveEl.innerHTML = objectiveOptions.map(o => chipHTML(o, objectiveFilter === o.key, 'objective')).join('');
+
+  document.querySelectorAll('[data-type="medium"]').forEach(btn => {
+    btn.addEventListener('click', () => { mediumFilter = btn.dataset.key; renderAll(); });
+  });
+  document.querySelectorAll('[data-type="objective"]').forEach(btn => {
+    btn.addEventListener('click', () => { objectiveFilter = btn.dataset.key; renderAll(); });
+  });
+}
+
+function renderOffers() {
+  const filtered = offers.filter(o => {
+    const mediumMatch = mediumFilter === 'Todos' || o.medium === mediumFilter;
+    const objectiveMatch = objectiveFilter === 'Todos' || o.objectives.includes(objectiveFilter);
+    return mediumMatch && objectiveMatch;
+  });
+
+  const grid = document.getElementById('offers-grid');
+  const empty = document.getElementById('empty-state');
+
+  if (filtered.length > 0) {
+    grid.classList.remove('hidden');
+    empty.classList.add('hidden');
+    grid.innerHTML = filtered.map(offerCardHTML).join('');
+  } else {
+    grid.classList.add('hidden');
+    empty.classList.remove('hidden');
+  }
+}
+
+function renderAll() {
+  renderFilters();
+  renderOffers();
+  if (window.lucide) lucide.createIcons();
+}
+
+document.getElementById('clear-filters').addEventListener('click', () => {
+  mediumFilter = 'Todos';
+  objectiveFilter = 'Todos';
+  renderAll();
+});
+
+// Initial render
+renderAll();
+</script>
+
+</body>
+</html>
